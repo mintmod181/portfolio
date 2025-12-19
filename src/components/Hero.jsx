@@ -11,8 +11,8 @@ const Hero = () => {
 
   const downloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/Mintesnot Belete.png';
-    link.download = 'MintesnotBelete_Gadissa_CV.pdf';
+    link.href = '/MintesnotBelete.png';
+    link.download = 'MintesnotBelete_Gadissa_CV';
     link.click();
   };
 
@@ -32,11 +32,12 @@ const Hero = () => {
           >
             <div className="relative">
               <img
-                src="/profile-placeholder.jpg"
+                src="/Mints.jpg"
                 alt="Mintesnot Belete Gadissa"
-                className="w-48 h-48 md:w-64 md:h-64 rounded-full object-cover border-4 border-primary-500 dark:border-primary-400 shadow-2xl"
+                className="w-48 h-48 md:w-64 md:h-64 rounded-full object-cover object-top border-4 border-primary-500 dark:border-primary-400 shadow-2xl"
+                style={{ objectPosition: 'center top' }}
                 onError={(e) => {
-                  e.target.src = 'https://via.placeholder.com/256/2563eb/ffffff?text=MG';
+                  e.target.src = '/profile-placeholder.jpg';
                 }}
               />
               <div className="absolute inset-0 rounded-full bg-primary-500/20 animate-pulse"></div>

@@ -12,21 +12,38 @@ export const useTheme = () => {
 
 export const ThemeProvider = ({ children }) => {
   const [darkMode, setDarkMode] = useState(() => {
-    // Check localStorage first, then system preference
-    const stored = localStorage.getItem('darkMode');
-    if (stored !== null) {
-      return stored === 'true';
+    // Check if we're in a browser environment
+    if (typeof window === 'undefined') {
+      return false;
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Check localStorage first, then system preference
+    try {
+      const stored = localStorage.getItem('darkMode');
+      if (stored !== null) {
+        return stored === 'true';
+      }
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch (e) {
+      // Fallback to light mode if there's an error
+      return false;
+    }
   });
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
     if (darkMode) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
-    localStorage.setItem('darkMode', darkMode.toString());
+    
+    try {
+      localStorage.setItem('darkMode', darkMode.toString());
+    } catch (e) {
+      // Silently fail if localStorage is not available
+      console.warn('Could not save theme preference to localStorage:', e);
+    }
   }, [darkMode]);
 
   const toggleTheme = () => {

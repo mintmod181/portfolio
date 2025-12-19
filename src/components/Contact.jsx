@@ -82,13 +82,13 @@ const Contact = () => {
       icon: FaPhone,
       label: 'Phone',
       value: '+251 933623024',
-     // link: 'tel:+251XXXXXXXXX',
+      link: 'tel:+251933623024',
     },
     {
       icon: FaLinkedin,
       label: 'LinkedIn',
       value: 'linkedin.com/in/mintesnotbelete',
-      link: 'https://linkedin.com/in/mintesnotbelete',
+      link: 'https://www.linkedin.com/in/mintesnot-belete-a95458212?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app',
     },
     {
       icon: FaGithub,
@@ -124,17 +124,11 @@ const Contact = () => {
               <div className="space-y-4">
                 {contactInfo.map((info, index) => {
                   const Icon = info.icon;
-                  return (
-                    <motion.a
-                      key={index}
-                      href={info.link}
-                      target={info.link.startsWith('http') ? '_blank' : '_self'}
-                      rel={info.link.startsWith('http') ? 'noopener noreferrer' : ''}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={isInView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                      className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group"
-                    >
+                  const hasLink = info.link && typeof info.link === 'string';
+                  const isExternal = hasLink && info.link.startsWith('http');
+                  
+                  const content = (
+                    <>
                       <div className="p-3 bg-primary-100 dark:bg-primary-900/30 rounded-lg group-hover:bg-primary-200 dark:group-hover:bg-primary-900/50 transition-colors">
                         <Icon className="text-primary-600 dark:text-primary-400" size={24} />
                       </div>
@@ -142,7 +136,36 @@ const Contact = () => {
                         <p className="text-sm text-gray-500 dark:text-gray-400">{info.label}</p>
                         <p className="text-gray-900 dark:text-white font-medium">{info.value}</p>
                       </div>
-                    </motion.a>
+                    </>
+                  );
+
+                  if (hasLink) {
+                    return (
+                      <motion.a
+                        key={index}
+                        href={info.link}
+                        target={isExternal ? '_blank' : '_self'}
+                        rel={isExternal ? 'noopener noreferrer' : ''}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                        className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group"
+                      >
+                        {content}
+                      </motion.a>
+                    );
+                  }
+
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={isInView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                      className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg transition-colors"
+                    >
+                      {content}
+                    </motion.div>
                   );
                 })}
               </div>
