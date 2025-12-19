@@ -11,7 +11,7 @@ const Hero = () => {
 
   const downloadCV = () => {
     const link = document.createElement('a');
-    link.href = '/cv.pdf';
+    link.href = '/Mintesnot Belete.png';
     link.download = 'MintesnotBelete_Gadissa_CV.pdf';
     link.click();
   };
@@ -56,7 +56,7 @@ const Hero = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4 bg-gradient-to-r from-primary-600 to-accent-600 dark:from-primary-400 dark:to-accent-400 bg-clip-text text-transparent"
             >
-              MintesnotBelete Gadissa
+              Mintesnot Belete Gadissa
             </motion.h1>
 
             <motion.h2

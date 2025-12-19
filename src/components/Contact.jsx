@@ -75,14 +75,14 @@ const Contact = () => {
     {
       icon: FaEnvelope,
       label: 'Email',
-      value: 'mintesnotbelete@example.com',
-      link: 'mailto:mintesnotbelete@example.com',
+      value: 'mintesnotbelete7@gmail.com',
+      link: 'mailto:mintesnotbelete7@gmail.com',
     },
     {
       icon: FaPhone,
       label: 'Phone',
-      value: '+251 XXX XXX XXXX',
-      link: 'tel:+251XXXXXXXXX',
+      value: '+251 933623024',
+     // link: 'tel:+251XXXXXXXXX',
     },
     {
       icon: FaLinkedin,
@@ -94,7 +94,7 @@ const Contact = () => {
       icon: FaGithub,
       label: 'GitHub',
       value: 'github.com/mintesnotbelete',
-      link: 'https://github.com/mintesnotbelete',
+      link: 'https://github.com/Minte5',
     },
   ];
 
